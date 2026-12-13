@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>STANGL – Sauerkonserven-Abfüllung & Lohnverpackung aus Niederbayern</title>
+<meta name="description" content="Familienbetrieb aus Niederbayern: Wir füllen Sauerkonserven ab und verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEEEEA;      /* Etikettenpapier, kühl */
+    --ink:#000;           /* Druckschwarz */
+    --kraft:#C99A62;      /* Wellpappe */
+    --kraft-dark:#9C6F3E;
+    --kraft-light:#DDB37C;
+    --cobalt:#1F3BFF;     /* Kartondruck-Blau */
+    --white:#FFFFFF;
+    --muted:#55554F;
+    --wrap:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Archivo",system-ui,sans-serif;
+    font-variation-settings:"wdth" 100;
+    background:var(--paper);color:var(--ink);
+    font-size:18px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  /* ---------- Display type ---------- */
+  .display{
+    font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;
+    text-transform:uppercase;line-height:.86;letter-spacing:-.01em;
+  }
+  h2.display{font-size:clamp(48px,8vw,112px);margin-bottom:40px}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font:700 17px/1 "Archivo",sans-serif;text-decoration:none;
+    padding:18px 26px;border-radius:999px;border:2px solid var(--ink);
+    cursor:pointer;transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+  .btn-primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- Nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:24px;letter-spacing:.02em;font-variation-settings:"wdth" 110}
+  .logo-mark{width:30px;height:26px;position:relative}
+  .logo-mark svg{display:block}
+  .nav-links{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
+  nav .btn{padding:12px 20px;font-size:15px}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:48px 0 40px;overflow:hidden}
+  .hero h1{font-size:clamp(64px,13.5vw,196px);position:relative;z-index:1}
+  .hero h1 span{display:block}
+  .stage{
+    position:relative;z-index:2;height:400px;margin-top:-20px;
+    perspective:1400px;display:flex;justify-content:center;align-items:flex-end;
+  }
+  .scene{width:340px;height:240px;position:relative;transform-style:preserve-3d;
+    transform:rotateX(-20deg) rotateY(-30deg);cursor:pointer;margin-bottom:46px;
+    animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .shadow{position:absolute;bottom:18px;left:50%;width:420px;height:46px;margin-left:-210px;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,0) 70%);filter:blur(4px)}
+
+  .face{position:absolute;left:50%;top:50%;backface-visibility:hidden}
+  /* box W=340 H=240 D=240 */
+  .front,.back{width:340px;height:240px;margin:-120px 0 0 -170px}
+  .left,.right{width:240px;height:240px;margin:-120px 0 0 -120px}
+  .front{transform:translateZ(120px);
+    background:linear-gradient(180deg,#D3A56D 0%,var(--kraft) 60%,#BE8D55 100%)}
+  .back{transform:rotateY(180deg) translateZ(120px);background:var(--kraft)}
+  .right{transform:rotateY(90deg) translateZ(170px);
+    background:linear-gradient(180deg,#B3824B,var(--kraft-dark))}
+  .left{transform:rotateY(-90deg) translateZ(170px);background:var(--kraft-dark)}
+  /* innen sichtbar, wenn offen */
+  .inner{backface-visibility:visible}
+  .in-back{width:340px;height:240px;margin:-120px 0 0 -170px;transform:translateZ(-119px);background:#7B5530}
+  .in-left{width:240px;height:240px;margin:-120px 0 0 -120px;transform:rotateY(90deg) translateZ(-169px);background:#6A4828}
+  .in-floor{width:340px;height:240px;margin:-120px 0 0 -170px;transform:rotateX(90deg) translateZ(-119px);background:#5E3F22}
+
+  .flap{width:340px;height:120px;margin:-120px 0 0 -170px;transform-origin:50% 100%;
+    backface-visibility:visible;transition:transform .9s cubic-bezier(.5,1.6,.45,1);
+    background:linear-gradient(0deg,var(--kraft-light),#E6C08D)}
+  .flap-front{transform:translateY(-120px) translateZ(120px) rotateX(90deg)}
+  .flap-back{transform:translateY(-120px) translateZ(-120px) rotateX(-90deg);background:linear-gradient(0deg,#D6AA72,var(--kraft-light))}
+  .open .flap-front{transform:translateY(-120px) translateZ(120px) rotateX(-96deg)}
+  .open .flap-back{transform:translateY(-120px) translateZ(-120px) rotateX(112deg);transition-delay:.12s}
+  .tape{position:absolute;left:0;right:0;top:0;height:30px;background:var(--cobalt);
+    color:var(--white);font-size:11px;font-weight:800;letter-spacing:.3em;white-space:nowrap;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;opacity:.95}
+
+  /* Druck auf der Vorderseite */
+  .print{position:absolute;inset:0;padding:58px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cobalt)}
+  .print-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .print-brand{font-weight:900;font-size:30px;line-height:1;letter-spacing:.04em;font-variation-settings:"wdth" 115;text-align:left}
+  .print-brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.18em;margin-top:6px;font-variation-settings:"wdth" 100}
+  .arrows{display:flex;gap:3px}
+  .label{align-self:flex-start;background:var(--white);color:var(--ink);padding:10px 14px;
+    transform:rotate(-3deg);box-shadow:0 1px 0 rgba(0,0,0,.15);text-align:left}
+  .label b{display:block;font-size:20px;line-height:1;font-weight:900;font-variation-settings:"wdth" 70;text-transform:uppercase}
+  .label span{font-size:10px;color:var(--muted)}
+  .barcode{position:absolute;right:22px;bottom:20px;display:flex;gap:2px;height:34px;align-items:stretch}
+  .barcode i{display:block;background:var(--ink);opacity:.85}
+
+  /* Flasche */
+  .bottle{position:absolute;left:50%;top:50%;width:96px;height:236px;margin:-118px 0 0 -48px;
+    transform:translateY(60px) translateZ(0);transition:transform 1s cubic-bezier(.3,1.5,.5,1) .35s}
+  .open .bottle{transform:translateY(-118px) translateZ(0)}
+  .bottle.b2{margin-left:-118px;transform:translateY(60px) translateZ(-30px)}
+  .open .bottle.b2{transform:translateY(-84px) translateZ(-30px);transition-delay:.5s}
+  .bottle.b3{margin-left:22px;transform:translateY(60px) translateZ(-40px)}
+  .open .bottle.b3{transform:translateY(-96px) translateZ(-40px);transition-delay:.62s}
+
+  .hint{font-size:13px;color:var(--muted);margin-top:0;position:relative;z-index:3}
+  .hero-copy{max-width:600px;margin:22px auto 0}
+  .hero-copy p{font-size:20px}
+  .hero-copy .sub{color:var(--muted);font-size:17px;margin-top:10px}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+  /* ---------- Band ---------- */
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  section{padding:120px 0}
+
+  /* ---------- Leistungen ---------- */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink)}
+  .service{padding:36px 36px 44px 0;border-bottom:2px solid var(--ink)}
+  .service:nth-child(odd){border-right:2px solid var(--ink)}
+  .service:nth-child(even){padding-left:36px}
+  .service h3{font-size:40px;font-weight:900;font-variation-settings:"wdth" 70;line-height:1;margin:18px 0 14px}
+  .service p{max-width:46ch;color:#222}
+  .icon{width:56px;height:56px}
+
+  /* ---------- Produkte ---------- */
+  .products{background:var(--kraft)}
+  .products-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:end}
+  .plist{list-style:none;border-top:2px solid var(--ink)}
+  .plist li{font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;
+    font-size:clamp(40px,6vw,84px);line-height:1;padding:14px 0 10px;border-bottom:2px solid var(--ink)}
+  .plist li span{display:block;font-size:18px;line-height:1.45;font-weight:500;text-transform:none;font-variation-settings:"wdth" 100;margin-top:10px;max-width:44ch}
+  .products aside p{font-size:22px;line-height:1.4;margin-bottom:28px}
+  .products .btn-ghost:hover{color:var(--kraft)}
+
+  /* ---------- Ablauf ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+  .step{position:relative;padding-top:20px;border-top:6px solid var(--ink)}
+  .step-num{font-weight:900;font-variation-settings:"wdth" 62;font-size:120px;line-height:.9;color:var(--cobalt)}
+  .step h3{font-size:26px;line-height:1.15;font-weight:800;margin:14px 0 10px}
+  .step p{color:#2a2a2a}
+
+  /* ---------- Statement ---------- */
+  .statement{background:var(--cobalt);color:var(--white)}
+  .statement h2{max-width:12ch}
+  .statement-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:960px}
+  .statement-cols p{font-size:21px;line-height:1.5}
+  .equation{margin-top:72px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+    font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(36px,5vw,64px);line-height:1}
+  .equation .pill{border:3px solid var(--white);border-radius:999px;padding:8px 26px 4px}
+  .equation .pill.solid{background:var(--white);color:var(--cobalt)}
+
+  /* ---------- Über uns ---------- */
+  .about-grid{max-width:760px}
+  .about-grid p{font-size:22px;margin-bottom:18px;max-width:52ch}
+
+  /* ---------- Kontakt ---------- */
+  .contact{background:var(--ink);color:var(--paper)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:72px}
+  .contact-grid > div > p{font-size:21px;max-width:34ch;color:#cfcfc8}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  label{font-size:14px;font-weight:600;color:#cfcfc8}
+  input,select,textarea{
+    font:400 18px/1.4 "Archivo",sans-serif;color:var(--white);background:transparent;
+    border:0;border-bottom:2px solid #5a5a55;padding:10px 0;border-radius:0;
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#cfcfc8 50%),linear-gradient(135deg,#cfcfc8 50%,transparent 50%);
+    background-position:calc(100% - 14px) 22px,calc(100% - 8px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+  select option{color:#000}
+  textarea{resize:vertical;min-height:96px}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--kraft)}
+  input::placeholder,textarea::placeholder{color:#7d7d77}
+  .form-foot{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
+  .form-foot small{color:#8f8f88;font-size:13px}
+  .contact .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+  .success{display:none;grid-column:1/-1;border:2px solid var(--kraft);padding:28px;font-size:20px}
+  form.sent .field,form.sent .form-foot{display:none}
+  form.sent .success{display:block}
+
+  footer{background:var(--ink);color:#8f8f88;border-top:1px solid #2a2a27;padding:32px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--white)}
+  .big-sign{font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--paper);
+    font-size:clamp(40px,7vw,96px);line-height:.9;margin-top:90px}
+
+  /* ---------- Responsive ---------- */
+  @media (min-width:1000px){
+    .stage{height:520px;margin-top:-30px}
+    .scene{scale:1.4;margin-bottom:110px}
+    .shadow{width:600px;margin-left:-300px}
+  }
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .services,.products-grid,.statement-cols,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .service:nth-child(odd){border-right:0}
+    .service:nth-child(even){padding-left:0}
+    .steps{grid-template-columns:1fr;gap:48px}
+    .products-grid,.about-grid,.contact-grid{gap:48px}
+    section{padding:88px 0}
+  }
+  @media (max-width:560px){
+    .stage{height:300px;margin-top:-70px}
+    .scene{scale:.72;margin-bottom:10px}
+    .shadow{width:300px;margin-left:-150px}
+    form{grid-template-columns:1fr}
+    nav .btn{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Hauptnavigation">
+    <a href="#top" class="logo" aria-label="STANGL Startseite">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="30" height="26" viewBox="0 0 30 26"><path d="M3 8 15 2l12 6v12l-12 6L3 20z" fill="#C99A62"/><path d="M3 8l12 6 12-6M15 14v12" stroke="#000" stroke-width="2" fill="none"/><path d="M3 8 15 2l12 6v12l-12 6L3 20z" stroke="#000" stroke-width="2" fill="none"/></svg>
+      </span>
+      STANGL
+    </a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#was-wir-machen">Was wir machen</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+    </ul>
+    <a href="#anfrage" class="btn btn-primary">Projekt anfragen</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="display"><span>Deine Marke.</span><span>Unsere</span><span>Verpackung.</span></h1>
+
+      <div class="stage">
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="scene" id="box" role="button" tabindex="0" aria-label="Karton öffnen und schließen">
+          <div class="face inner in-back"></div>
+          <div class="face inner in-left"></div>
+          <div class="face inner in-floor"></div>
+
+          <!-- Flaschen im Karton -->
+          <svg class="face bottle b2" viewBox="0 0 96 236" aria-hidden="true"><use href="#bottle-shape"/></svg>
+          <svg class="face bottle b3" viewBox="0 0 96 236" aria-hidden="true"><use href="#bottle-shape"/></svg>
+          <svg class="face bottle" viewBox="0 0 96 236" aria-hidden="true"><use href="#bottle-shape"/></svg>
+
+          <div class="face back"></div>
+          <div class="face left"></div>
+          <div class="face right"></div>
+          <div class="face front">
+            <div class="print">
+              <div class="print-top">
+                <div class="print-brand">STANGL<small>LOHNVERPACKUNG</small></div>
+                <div class="arrows" aria-hidden="true">
+                  <svg width="18" height="30" viewBox="0 0 18 30"><path d="M9 2v26M2 9l7-7 7 7" stroke="#1F3BFF" stroke-width="3" fill="none"/></svg>
+                  <svg width="18" height="30" viewBox="0 0 18 30"><path d="M9 2v26M2 9l7-7 7 7" stroke="#1F3BFF" stroke-width="3" fill="none"/></svg>
+                </div>
+              </div>
+              <div class="label"><b>Dein Logo hier</b><span>Inhalt: dein Produkt</span></div>
+            </div>
+            <div class="barcode" aria-hidden="true">
+              <i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i>
+            </div>
+          </div>
+          <div class="face flap flap-back"><div class="tape" style="top:auto;bottom:0"></div></div>
+          <div class="face flap flap-front"><div class="tape"></div></div>
+        </div>
+      </div>
+      <p class="hint">Klick auf den Karton.</p>
+
+      <div class="hero-copy">
+        <p>Du hast ein Produkt, aber keine eigene Verpackungslinie? Dafür gibt es uns.</p>
+        <p class="sub">Wir verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken – im Karton, auf dem Tray oder im Verkaufsdisplay.</p>
+        <div class="cta-row">
+          <a href="#anfrage" class="btn btn-primary">Projekt anfragen</a>
+          <a href="#ablauf" class="btn btn-ghost">So funktioniert's</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- WAS WIR MACHEN -->
+  <section id="was-wir-machen" class="products">
+    <div class="wrap">
+      <h2 class="display">Was wir machen.</h2>
+      <div class="products-grid">
+        <ul class="plist">
+          <li>Lohnverpackung<span>Du bringst dein fertiges Produkt, wir verpacken es auf unserer Anlage – bereit für Handel und Vertrieb.</span></li>
+        </ul>
+        <aside>
+          <p>Du bist dir nicht sicher, ob dein Produkt zu uns passt? Sprich uns einfach an.</p>
+          <a href="#anfrage" class="btn btn-ghost" data-product>Produkt anfragen</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="wrap">
+      <h2 class="display">Was wir für dich übernehmen.</h2>
+      <div class="services">
+        <article class="service">
+          <svg class="icon" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 18 28 8l22 10v26L28 54 6 44z" fill="none" stroke="#000" stroke-width="3"/><path d="M6 18l22 10 22-10M28 28v26" stroke="#000" stroke-width="3" fill="none"/><path d="M17 13l22 10v8" stroke="#1F3BFF" stroke-width="5" fill="none"/></svg>
+          <h3>Lohnverpackung</h3>
+          <p>Ob Karton, Tray oder Verkaufsdisplay – wir verpacken dein Produkt für den weiteren Vertrieb.</p>
+        </article>
+        <article class="service">
+          <svg class="icon" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="3" fill="none" stroke="#000" stroke-width="3"/><rect x="14" y="20" width="18" height="4" fill="#1F3BFF"/><rect x="14" y="28" width="28" height="3" fill="#000"/><rect x="14" y="34" width="22" height="3" fill="#000"/></svg>
+          <h3>Etikettierung</h3>
+          <p>Dein Design, deine Marke. Wir bringen deine Etiketten auf dein Produkt.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section id="ablauf">
+    <div class="wrap">
+      <h2 class="display">So funktioniert's.</h2>
+      <ol class="steps" style="list-style:none">
+        <li class="step">
+          <div class="step-num">1</div>
+          <h3>Du erzählst uns von deinem Produkt.</h3>
+          <p>Was möchtest du verpacken lassen? Welche Verpackung stellst du dir vor? Welche Mengen planst du?</p>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <h3>Wir prüfen die Möglichkeiten.</h3>
+          <p>Gemeinsam klären wir die technischen Anforderungen, Verpackungsoptionen, Mindestmengen und Kosten.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <h3>Wir starten mit deinem Produkt.</h3>
+          <p>Nach der gemeinsamen Abstimmung verpacken und etikettieren wir dein Produkt – bereit für den Vertrieb.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement">
+    <div class="wrap">
+      <h2 class="display">Deine Marke muss keine eigene Fabrik haben.</h2>
+      <div class="statement-cols">
+        <p>Eine eigene Verpackungslinie kostet Geld, Platz und Zeit. Gerade am Anfang gibt es bessere Dinge, in die du investieren kannst.</p>
+        <p>Wir stellen dir unsere Verpackungsanlage und unsere Erfahrung zur Verfügung. Du bringst dein Produkt und deine Marke mit.</p>
+      </div>
+      <div class="equation" aria-label="Dein Produkt plus unsere Verpackung ergibt dein Produkt im Regal">
+        <span class="pill">Dein Produkt</span><span>+</span><span class="pill">Unsere Verpackung</span><span>=</span><span class="pill solid">Dein Produkt im Regal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section id="ueber-uns">
+    <div class="wrap">
+      <h2 class="display">Wer wir sind.</h2>
+      <div class="about-grid">
+        <div>
+          <p>Hinter STANGL steht ein familiengeführter Lebensmittelbetrieb aus Niederbayern.</p>
+          <p>Unser Kerngeschäft ist die Abfüllung von Sauerkonserven. Verpacken gehört für uns also zum Alltag. Diese Erfahrung und unsere bestehende Infrastruktur möchten wir auch anderen Lebensmittelmarken zugänglich machen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="anfrage" class="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2 class="display" style="color:var(--paper)">Was hast du vor?</h2>
+          <p>Ob erste Produktidee, bevorstehender Marktstart oder steigende Nachfrage – erzähl uns von deinem Projekt.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-firma">Unternehmen / Marke</label><input id="f-firma" name="unternehmen" autocomplete="organization"></div>
+          <div class="field full"><label for="f-mail">E-Mail-Adresse</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Ingwer-Shot, Gemüsebrühe, Smoothie"></div>
+          <div class="field"><label for="f-menge">Geplante Menge</label>
+            <select id="f-menge" name="menge">
+              <option value="">Bitte wählen</option>
+              <option>Bis 5.000 Einheiten</option>
+              <option>5.000 – 50.000 Einheiten</option>
+              <option>Über 50.000 Einheiten</option>
+              <option>Noch unklar</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-verpackung">Gewünschte Verpackung</label><input id="f-verpackung" name="verpackung" placeholder="z. B. Glasflasche 0,25 l, Karton"></div>
+          <div class="field full"><label for="f-info">Sonstige Informationen</label><textarea id="f-info" name="info"></textarea></div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary">Unverbindliche Anfrage senden</button>
+            <small id="form-error" role="alert"></small>
+          </div>
+          <div class="success" role="status">Anfrage gesendet. Wir melden uns in Kürze bei dir.</div>
+        </form>
+      </div>
+      <p class="big-sign">Wir freuen uns auf dein Produkt.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 STANGL – Sauerkonserven &amp; Lohnverpackung aus Niederbayern</span>
+    <span><a href="#">Impressum</a> &nbsp;&nbsp; <a href="#">Datenschutz</a></span>
+  </div>
+</footer>
+
+<!-- Flaschen-Form (wird 3× im Karton verwendet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bottle-shape" viewBox="0 0 96 236">
+    <rect x="34" y="0" width="28" height="20" rx="3" fill="#000"/>
+    <path d="M37 20h22v26c0 10 25 20 25 44v136a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V90c0-24 25-34 25-44z" fill="#F2F2EC" stroke="#000" stroke-width="3"/>
+    <path d="M16 140h64v50H16z" fill="#1F3BFF"/>
+    <text x="48" y="162" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#fff">DEINE</text>
+    <text x="48" y="178" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#fff">MARKE</text>
+    <path d="M22 98c0-10 6-18 12-22" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+  </symbol>
+</svg>
+
+<script>
+  // Karton: öffnet sich einmal beim Laden, danach per Klick / Enter
+  const box = document.getElementById('box');
+  const toggle = () => box.classList.toggle('open');
+  box.addEventListener('click', toggle);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  setTimeout(() => box.classList.add('open'), 900);
+
+  // "Produkt anfragen" setzt den Fokus direkt ins Produktfeld
+  document.querySelector('[data-product]').addEventListener('click', () => {
+    setTimeout(() => document.getElementById('f-produkt').focus({preventScroll:true}), 500);
+  });
+
+  // Formular
+  // TODO: Vor dem Livegang an einen Formular-Dienst (z. B. Formspree, Netlify Forms)
+  // oder euren Server anbinden. Bis dahin öffnet sich eine vorbefüllte E-Mail.
+  const EMPFAENGER = 'anfrage@IHRE-DOMAIN.de';
+  const form = document.getElementById('form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = document.getElementById('form-error');
+    const name = form.name.value.trim(), mail = form.email.value.trim();
+    if (!name) { err.textContent = 'Bitte gib deinen Namen an.'; form.name.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.'; form.email.focus(); return; }
+    err.textContent = '';
+    const d = new FormData(form);
+    const body = [...d.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+    window.location.href = `mailto:${EMPFAENGER}?subject=${encodeURIComponent('Projektanfrage von ' + name)}&body=${encodeURIComponent(body)}`;
+    form.classList.add('sent');
+  });
+</script>
+</body>
+</html>
