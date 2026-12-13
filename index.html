@@ -67,7 +67,7 @@
 
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:48px 0 40px;overflow:hidden}
-  .hero h1{font-size:clamp(64px,13.5vw,196px);position:relative;z-index:1}
+  .hero h1{font-size:clamp(52px,13.5vw,196px);position:relative;z-index:1}
   .hero h1 span{display:block}
   .stage{
     position:relative;z-index:2;height:400px;margin-top:-20px;
@@ -228,11 +228,22 @@
     section{padding:88px 0}
   }
   @media (max-width:560px){
-    .stage{height:300px;margin-top:-70px}
-    .scene{scale:.72;margin-bottom:10px}
+    .hero{padding-top:28px}
+    .stage{height:330px;margin-top:0}
+    .scene{scale:.66;margin-bottom:10px}
+    .hero-copy p{font-size:18px}
+    .hero-copy .sub{font-size:16px}
+    .cta-row .btn{width:100%;justify-content:center}
+    .equation{font-size:30px;gap:10px;flex-direction:column;align-items:flex-start;margin-top:48px}
+    .equation .pill{padding:8px 20px 5px}
+    .service{padding:28px 0 32px}
+    .service h3{font-size:34px}
+    .step-num{font-size:88px}
+    .about-grid p,.statement-cols p,.contact-grid > div > p{font-size:18px}
     .shadow{width:300px;margin-left:-150px}
     form{grid-template-columns:1fr}
-    nav .btn{display:none}
+    nav .btn{padding:10px 16px;font-size:14px}
+    .logo{font-size:21px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -252,7 +263,6 @@
     </a>
     <ul class="nav-links">
       <li><a href="#leistungen">Leistungen</a></li>
-      <li><a href="#was-wir-machen">Was wir machen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#ueber-uns">Über uns</a></li>
     </ul>
@@ -304,7 +314,7 @@
 
       <div class="hero-copy">
         <p>Du hast ein Produkt, aber keine eigene Verpackungslinie? Dafür gibt es uns.</p>
-        <p class="sub">Wir verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken – im Karton, auf dem Tray oder im Verkaufsdisplay.</p>
+        <p class="sub">Wir verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken. Im Karton, auf dem Tray oder im Verkaufsdisplay.</p>
         <div class="cta-row">
           <a href="#anfrage" class="btn btn-primary">Projekt anfragen</a>
           <a href="#ablauf" class="btn btn-ghost">So funktioniert's</a>
@@ -312,22 +322,6 @@
       </div>
     </div>
 
-  </section>
-
-  <!-- WAS WIR MACHEN -->
-  <section id="was-wir-machen" class="products">
-    <div class="wrap">
-      <h2 class="display">Was wir machen.</h2>
-      <div class="products-grid">
-        <ul class="plist">
-          <li>Lohnverpackung<span>Du bringst dein fertiges Produkt, wir verpacken es auf unserer Anlage – bereit für Handel und Vertrieb.</span></li>
-        </ul>
-        <aside>
-          <p>Du bist dir nicht sicher, ob dein Produkt zu uns passt? Sprich uns einfach an.</p>
-          <a href="#anfrage" class="btn btn-ghost" data-product>Produkt anfragen</a>
-        </aside>
-      </div>
-    </div>
   </section>
 
   <!-- LEISTUNGEN -->
@@ -412,7 +406,7 @@
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-firma">Unternehmen / Marke</label><input id="f-firma" name="unternehmen" autocomplete="organization"></div>
           <div class="field full"><label for="f-mail">E-Mail-Adresse</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Ingwer-Shot, Gemüsebrühe, Smoothie"></div>
+          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Gemüsebrühe, Smoothie"></div>
           <div class="field"><label for="f-menge">Geplante Menge</label>
             <select id="f-menge" name="menge">
               <option value="">Bitte wählen</option>
@@ -462,11 +456,6 @@
   box.addEventListener('click', toggle);
   box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   setTimeout(() => box.classList.add('open'), 900);
-
-  // "Produkt anfragen" setzt den Fokus direkt ins Produktfeld
-  document.querySelector('[data-product]').addEventListener('click', () => {
-    setTimeout(() => document.getElementById('f-produkt').focus({preventScroll:true}), 500);
-  });
 
   // Formular
   // TODO: Vor dem Livegang an einen Formular-Dienst (z. B. Formspree, Netlify Forms)
