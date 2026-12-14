@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>STANGL – Lohnverpackung & Etikettierung aus Niederbayern</title>
+<title>STANGL | Lohnverpackung & Etikettierung aus Niederbayern</title>
 <meta name="description" content="Lohnverpackung und Etikettierung aus Niederbayern: Wir verpacken dein Produkt im Karton, auf dem Tray oder im Verkaufsdisplay. Für Start-ups und etablierte Marken.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="STANGL – Lohnverpackung & Etikettierung aus Niederbayern">
+<meta property="og:title" content="STANGL | Lohnverpackung & Etikettierung aus Niederbayern">
 <meta property="og:description" content="Du hast ein Produkt, aber keine eigene Verpackungslinie? Wir verpacken und etikettieren es für dich. Im Karton, auf dem Tray oder im Verkaufsdisplay.">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
@@ -223,12 +223,13 @@
 
   /* ---------- Statement ---------- */
   .statement{background:var(--cobalt);color:var(--white)}
-  .statement h2{max-width:12ch}
+  .statement h2 span{display:block}
   .statement-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:960px}
   .statement-cols p{font-size:21px;line-height:1.5}
   .equation{margin-top:72px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;
-    font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(36px,5vw,64px);line-height:1}
+    font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(36px,4.2vw,56px);line-height:1}
   .equation .pill{border:3px solid var(--white);border-radius:999px;padding:8px 26px 4px}
+  .eq-end{display:flex;align-items:center;gap:inherit}
   .equation .pill.solid{background:var(--white);color:var(--cobalt)}
 
   /* ---------- Über uns ---------- */
@@ -252,10 +253,12 @@
   select option{color:#000}
   textarea{resize:vertical;min-height:96px}
   input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--kraft)}
+  [aria-invalid="true"]{border-bottom-color:#ffb4a0}
   input::placeholder,textarea::placeholder{color:#7d7d77}
   .form-foot{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
   .form-foot small{color:#8f8f88;font-size:13px}
-  .form-foot .privacy{flex-basis:100%;max-width:60ch}
+  .form-foot small{flex-basis:100%;max-width:60ch}
+  .form-foot{gap:10px 20px}
   #form-error{color:#ffb4a0}
   .contact .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
   .success{display:none;grid-column:1/-1;border:2px solid var(--kraft);padding:28px;font-size:20px}
@@ -267,7 +270,7 @@
   footer a{text-decoration:none}
   footer a:hover{color:var(--white)}
   .person{display:flex;gap:20px;align-items:center;margin-top:40px;padding-top:28px;border-top:2px solid #2a2a27}
-  .avatar{flex:none;width:88px;height:88px;border-radius:50%;background:var(--kraft);color:var(--ink);display:grid;place-items:center;
+  .avatar{flex:none;width:104px;height:104px;border-radius:50%;background:var(--kraft);color:var(--ink);display:grid;place-items:center;
     font-weight:900;font-size:30px;font-variation-settings:"wdth" 80;overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
   .person b{display:block;font-size:20px;color:var(--white)}
@@ -294,6 +297,8 @@
   }
   @media (max-width:560px){
     .hero{padding-top:28px}
+    .statement h2{font-size:40px}
+    .statement h2 span{display:inline}
     .stage{height:330px;margin-top:0}
     .scene{scale:.66;margin-bottom:10px}
     .hero-copy p{font-size:18px}
@@ -301,6 +306,7 @@
     .cta-row .btn{width:100%;justify-content:center}
     .equation{font-size:30px;gap:10px;flex-direction:column;align-items:flex-start;margin-top:48px}
     .equation .pill{padding:8px 20px 5px}
+    .eq-end{flex-direction:column;align-items:flex-start}
     .service{padding:28px 0 32px}
     .service h3{font-size:34px}
     .step-num{font-size:88px}
@@ -396,7 +402,7 @@
         <article class="service">
           <svg class="icon" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 18 28 8l22 10v26L28 54 6 44z" fill="none" stroke="#000" stroke-width="3"/><path d="M6 18l22 10 22-10M28 28v26" stroke="#000" stroke-width="3" fill="none"/><path d="M17 13l22 10v8" stroke="#1F3BFF" stroke-width="5" fill="none"/></svg>
           <h3>Lohnverpackung</h3>
-          <p>Ob Karton, Tray oder Verkaufsdisplay – wir verpacken dein Produkt für den weiteren Vertrieb.</p>
+          <p>Ob Karton, Tray oder Verkaufsdisplay: Wir verpacken dein Produkt für den weiteren Vertrieb.</p>
         </article>
         <article class="service">
           <svg class="icon" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="3" fill="none" stroke="#000" stroke-width="3"/><rect x="14" y="20" width="18" height="4" fill="#1F3BFF"/><rect x="14" y="28" width="28" height="3" fill="#000"/><rect x="14" y="34" width="22" height="3" fill="#000"/></svg>
@@ -425,7 +431,7 @@
         <li class="step">
           <div class="step-num">3</div>
           <h3>Wir starten mit deinem Produkt.</h3>
-          <p>Nach der gemeinsamen Abstimmung verpacken und etikettieren wir dein Produkt – bereit für den Vertrieb.</p>
+          <p>Nach der gemeinsamen Abstimmung verpacken und etikettieren wir dein Produkt, bereit für den Vertrieb.</p>
         </li>
       </ol>
     </div>
@@ -434,13 +440,13 @@
   <!-- STATEMENT -->
   <section class="statement">
     <div class="wrap">
-      <h2 class="display">Deine Marke muss keine eigene Fabrik haben.</h2>
+      <h2 class="display"><span>Deine Marke muss</span> <span>keine eigene</span> <span>Verpackungslinie haben.</span></h2>
       <div class="statement-cols">
         <p>Eine eigene Verpackungslinie kostet Geld, Platz und Zeit. Gerade am Anfang gibt es bessere Dinge, in die du investieren kannst.</p>
         <p>Wir stellen dir unsere Verpackungsanlage und unsere Erfahrung zur Verfügung. Du bringst dein Produkt und deine Marke mit.</p>
       </div>
       <div class="equation" aria-label="Dein Produkt plus unsere Verpackung ergibt dein Produkt im Regal">
-        <span class="pill">Dein Produkt</span><span>+</span><span class="pill">Unsere Verpackung</span><span>=</span><span class="pill solid">Dein Produkt im Regal</span>
+        <span class="pill">Dein Produkt</span><span>+</span><span class="pill">Unsere Verpackung</span><span class="eq-end"><span>=</span><span class="pill solid">Dein Produkt im Regal</span></span>
       </div>
     </div>
   </section>
@@ -451,8 +457,8 @@
       <h2 class="display">Wer wir sind.</h2>
       <div class="about-grid">
         <div>
-          <p>Hinter STANGL steht ein familiengeführter Lebensmittelbetrieb aus Niederbayern.</p>
-          <p>Unser Kerngeschäft ist die Abfüllung von Sauerkonserven. Verpacken gehört für uns also zum Alltag. Diese Erfahrung und unsere bestehende Infrastruktur möchten wir auch anderen Marken zugänglich machen. Egal ob Lebensmittel, Kosmetik oder Spielzeug: Wir verpacken dein Produkt.</p>
+          <p>Hinter STANGL steht <a href="https://www.stangl-gemuese.de/" target="_blank" rel="noopener">Stangl Gemüse</a>, ein familiengeführter Lebensmittelbetrieb aus Niederbayern.</p>
+          <p>Unser Kerngeschäft ist die Abfüllung von Sauerkonserven. Verpacken gehört für uns also zum Alltag. Diese Erfahrung und unsere bestehende Infrastruktur möchten wir auch anderen Marken zugänglich machen. Egal ob Lebensmittel, Kosmetik oder Haushaltsprodukte: Wir verpacken dein Produkt.</p>
         </div>
       </div>
     </div>
@@ -463,10 +469,10 @@
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <h2 class="display" style="color:var(--paper)">Was hast du vor?</h2>
-          <p>Ob erste Produktidee, bevorstehender Marktstart oder steigende Nachfrage – erzähl uns von deinem Projekt.</p>
+          <h2 class="display" style="color:var(--paper)">Erzähl uns von deinem Projekt.</h2>
+          <p>Ob erste Produktidee, bevorstehender Marktstart oder steigende Nachfrage: Wir finden gemeinsam die passende Lösung.</p>
           <div class="person">
-            <div class="avatar"><img src="magdalena-stangl.jpg" alt="Magdalena Stangl" width="88" height="88"></div>
+            <div class="avatar"><img src="magdalena-stangl.jpg" alt="Magdalena Stangl" width="104" height="104"></div>
             <div>
               <b>Magdalena Stangl</b>
               <span>Deine Ansprechpartnerin</span>
@@ -477,22 +483,24 @@
         </div>
         <form id="form" novalidate>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="f-firma">Unternehmen / Marke</label><input id="f-firma" name="unternehmen" autocomplete="organization"></div>
-          <div class="field full"><label for="f-mail">E-Mail-Adresse</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Shampoo, Spielzeug, Gläser"></div>
+          <div class="field"><label for="f-firma">Unternehmen / Marke</label><input id="f-firma" name="unternehmen" autocomplete="organization" required></div>
+          <div class="field"><label for="f-mail">E-Mail-Adresse</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-tel">Telefonnummer (optional)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" required></div>
           <div class="field"><label for="f-menge">Geplante Menge</label>
-            <select id="f-menge" name="menge">
+            <select id="f-menge" name="menge" required>
               <option value="">Bitte wählen</option>
               <option>Bis 5.000 Einheiten</option>
-              <option>5.000 – 50.000 Einheiten</option>
+              <option>5.000 bis 50.000 Einheiten</option>
               <option>Über 50.000 Einheiten</option>
               <option>Noch unklar</option>
             </select>
           </div>
-          <div class="field"><label for="f-verpackung">Gewünschte Verpackung</label><input id="f-verpackung" name="verpackung" placeholder="z. B. Karton, Tray, Display"></div>
-          <div class="field full"><label for="f-info">Sonstige Informationen</label><textarea id="f-info" name="info"></textarea></div>
+          <div class="field"><label for="f-verpackung">Gewünschte Verpackung</label><input id="f-verpackung" name="verpackung" required></div>
+          <div class="field full"><label for="f-info">Sonstige Informationen</label><textarea id="f-info" name="info" required></textarea></div>
           <div class="form-foot">
             <button type="submit" class="btn btn-primary">Unverbindliche Anfrage senden</button>
+            <small>Alle Felder außer Telefonnummer sind Pflichtfelder.</small>
             <small id="form-error" role="alert"></small>
             <small class="privacy">Mit dem Absenden stimmst du zu, dass wir deine Angaben zur Bearbeitung deiner Anfrage verwenden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small>
           </div>
@@ -507,7 +515,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 STANGL – Lohnverpackung aus Niederbayern</span>
+    <span>© 2026 STANGL | Lohnverpackung aus Niederbayern</span>
     <span><a href="impressum.html">Impressum</a> &nbsp;&nbsp; <a href="datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
@@ -542,9 +550,15 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = form.elements;
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    const leer = [...form.querySelectorAll('[required]')].find(el => !el.value.trim());
+    if (leer) {
+      const label = form.querySelector('label[for="' + leer.id + '"]').textContent;
+      err.textContent = 'Bitte fülle das Feld „' + label + '“ aus.';
+      leer.setAttribute('aria-invalid', 'true'); leer.focus(); return;
+    }
     const name = f['name'].value.trim(), mail = f['email'].value.trim();
-    if (!name) { err.textContent = 'Bitte gib deinen Namen an.'; f['name'].focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.'; f['email'].focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.'; f['email'].setAttribute('aria-invalid','true'); f['email'].focus(); return; }
     err.textContent = '';
     const d = Object.fromEntries(new FormData(form));
     d._subject = 'Projektanfrage von ' + name + (d.unternehmen ? ' (' + d.unternehmen + ')' : '');
