@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>STANGL – Sauerkonserven-Abfüllung & Lohnverpackung aus Niederbayern</title>
-<meta name="description" content="Familienbetrieb aus Niederbayern: Wir füllen Sauerkonserven ab und verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken.">
+<title>STANGL – Lohnverpackung & Etikettierung aus Niederbayern</title>
+<meta name="description" content="Lohnverpackung und Etikettierung aus Niederbayern: Wir verpacken dein Produkt im Karton, auf dem Tray oder im Verkaufsdisplay. Für Start-ups und etablierte Marken.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -200,6 +200,8 @@
   input::placeholder,textarea::placeholder{color:#7d7d77}
   .form-foot{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
   .form-foot small{color:#8f8f88;font-size:13px}
+  .form-foot .privacy{flex-basis:100%;max-width:60ch}
+  #form-error{color:#ffb4a0}
   .contact .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
   .success{display:none;grid-column:1/-1;border:2px solid var(--kraft);padding:28px;font-size:20px}
   form.sent .field,form.sent .form-foot{display:none}
@@ -314,7 +316,7 @@
 
       <div class="hero-copy">
         <p>Du hast ein Produkt, aber keine eigene Verpackungslinie? Dafür gibt es uns.</p>
-        <p class="sub">Wir verpacken und etikettieren Lebensmittel für Start-ups und etablierte Marken. Im Karton, auf dem Tray oder im Verkaufsdisplay.</p>
+        <p class="sub">Wir verpacken und etikettieren Produkte für Start-ups und etablierte Marken. Im Karton, auf dem Tray oder im Verkaufsdisplay.</p>
         <div class="cta-row">
           <a href="#anfrage" class="btn btn-primary">Projekt anfragen</a>
           <a href="#ablauf" class="btn btn-ghost">So funktioniert's</a>
@@ -388,7 +390,7 @@
       <div class="about-grid">
         <div>
           <p>Hinter STANGL steht ein familiengeführter Lebensmittelbetrieb aus Niederbayern.</p>
-          <p>Unser Kerngeschäft ist die Abfüllung von Sauerkonserven. Verpacken gehört für uns also zum Alltag. Diese Erfahrung und unsere bestehende Infrastruktur möchten wir auch anderen Lebensmittelmarken zugänglich machen.</p>
+          <p>Unser Kerngeschäft ist die Abfüllung von Sauerkonserven. Verpacken gehört für uns also zum Alltag. Diese Erfahrung und unsere bestehende Infrastruktur möchten wir auch anderen Marken zugänglich machen. Egal ob Lebensmittel, Kosmetik oder Spielzeug: Wir verpacken dein Produkt.</p>
         </div>
       </div>
     </div>
@@ -406,7 +408,7 @@
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-firma">Unternehmen / Marke</label><input id="f-firma" name="unternehmen" autocomplete="organization"></div>
           <div class="field full"><label for="f-mail">E-Mail-Adresse</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Gemüsebrühe, Smoothie"></div>
+          <div class="field full"><label for="f-produkt">Produkt</label><input id="f-produkt" name="produkt" placeholder="z. B. Shampoo, Spielzeug, Gläser"></div>
           <div class="field"><label for="f-menge">Geplante Menge</label>
             <select id="f-menge" name="menge">
               <option value="">Bitte wählen</option>
@@ -416,13 +418,15 @@
               <option>Noch unklar</option>
             </select>
           </div>
-          <div class="field"><label for="f-verpackung">Gewünschte Verpackung</label><input id="f-verpackung" name="verpackung" placeholder="z. B. Glasflasche 0,25 l, Karton"></div>
+          <div class="field"><label for="f-verpackung">Gewünschte Verpackung</label><input id="f-verpackung" name="verpackung" placeholder="z. B. Karton, Tray, Display"></div>
           <div class="field full"><label for="f-info">Sonstige Informationen</label><textarea id="f-info" name="info"></textarea></div>
           <div class="form-foot">
             <button type="submit" class="btn btn-primary">Unverbindliche Anfrage senden</button>
             <small id="form-error" role="alert"></small>
+            <small class="privacy">Mit dem Absenden stimmst du zu, dass wir deine Angaben zur Bearbeitung deiner Anfrage verwenden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small>
           </div>
           <div class="success" role="status">Anfrage gesendet. Wir melden uns in Kürze bei dir.</div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         </form>
       </div>
       <p class="big-sign">Wir freuen uns auf dein Produkt.</p>
@@ -432,8 +436,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 STANGL – Sauerkonserven &amp; Lohnverpackung aus Niederbayern</span>
-    <span><a href="#">Impressum</a> &nbsp;&nbsp; <a href="#">Datenschutz</a></span>
+    <span>© 2026 STANGL – Lohnverpackung aus Niederbayern</span>
+    <span><a href="impressum.html">Impressum</a> &nbsp;&nbsp; <a href="datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
 
@@ -457,22 +461,38 @@
   box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   setTimeout(() => box.classList.add('open'), 900);
 
-  // Formular
-  // TODO: Vor dem Livegang an einen Formular-Dienst (z. B. Formspree, Netlify Forms)
-  // oder euren Server anbinden. Bis dahin öffnet sich eine vorbefüllte E-Mail.
+  // Formular: Versand über FormSubmit (formsubmit.co), kein eigener Server nötig.
+  // EMPFAENGER = eure E-Mail-Adresse. Nach der ersten Anfrage schickt FormSubmit
+  // eine Bestätigungs-Mail an diese Adresse, die einmal bestätigt werden muss.
   const EMPFAENGER = 'anfrage@IHRE-DOMAIN.de';
   const form = document.getElementById('form');
-  form.addEventListener('submit', e => {
+  const err = document.getElementById('form-error');
+  const btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const err = document.getElementById('form-error');
-    const name = form.name.value.trim(), mail = form.email.value.trim();
-    if (!name) { err.textContent = 'Bitte gib deinen Namen an.'; form.name.focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.'; form.email.focus(); return; }
+    const f = form.elements;
+    const name = f['name'].value.trim(), mail = f['email'].value.trim();
+    if (!name) { err.textContent = 'Bitte gib deinen Namen an.'; f['name'].focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = 'Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.'; f['email'].focus(); return; }
     err.textContent = '';
-    const d = new FormData(form);
-    const body = [...d.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
-    window.location.href = `mailto:${EMPFAENGER}?subject=${encodeURIComponent('Projektanfrage von ' + name)}&body=${encodeURIComponent(body)}`;
-    form.classList.add('sent');
+    const d = Object.fromEntries(new FormData(form));
+    d._subject = 'Projektanfrage von ' + name + (d.unternehmen ? ' (' + d.unternehmen + ')' : '');
+    d._template = 'table';
+    d._captcha = 'false';
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + EMPFAENGER, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(d)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+      form.classList.add('sent');
+    } catch (x) {
+      err.textContent = 'Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut oder schreib uns direkt eine E-Mail.';
+      btn.disabled = false; btn.textContent = 'Unverbindliche Anfrage senden';
+    }
   });
 </script>
 </body>
