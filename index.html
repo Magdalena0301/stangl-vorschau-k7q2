@@ -266,6 +266,14 @@
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer a{text-decoration:none}
   footer a:hover{color:var(--white)}
+  .person{display:flex;gap:20px;align-items:center;margin-top:40px;padding-top:28px;border-top:2px solid #2a2a27}
+  .avatar{flex:none;width:88px;height:88px;border-radius:50%;background:var(--kraft);color:var(--ink);display:grid;place-items:center;
+    font-weight:900;font-size:30px;font-variation-settings:"wdth" 80;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .person b{display:block;font-size:20px;color:var(--white)}
+  .person span{display:block;font-size:14px;color:#8f8f88;margin-bottom:8px}
+  .person a{display:block;color:var(--white);text-decoration:none;font-size:17px;line-height:1.5}
+  .person a:hover{text-decoration:underline}
   .big-sign{font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--paper);
     font-size:clamp(40px,7vw,96px);line-height:.9;margin-top:90px}
 
@@ -457,6 +465,15 @@
         <div>
           <h2 class="display" style="color:var(--paper)">Was hast du vor?</h2>
           <p>Ob erste Produktidee, bevorstehender Marktstart oder steigende Nachfrage – erzähl uns von deinem Projekt.</p>
+          <div class="person">
+            <div class="avatar" aria-hidden="true">MS</div>
+            <div>
+              <b>Magdalena Stangl</b>
+              <span>Deine Ansprechpartnerin</span>
+              <a href="tel:+4915118771957">+49 151 18771957</a>
+              <a href="mailto:ms@stangl-gemuese.de">ms@stangl-gemuese.de</a>
+            </div>
+          </div>
         </div>
         <form id="form" novalidate>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -518,7 +535,7 @@
   // Formular: Versand über FormSubmit (formsubmit.co), kein eigener Server nötig.
   // EMPFAENGER = eure E-Mail-Adresse. Nach der ersten Anfrage schickt FormSubmit
   // eine Bestätigungs-Mail an diese Adresse, die einmal bestätigt werden muss.
-  const EMPFAENGER = 'anfrage@IHRE-DOMAIN.de';
+  const EMPFAENGER = 'ms@stangl-gemuese.de';
   const form = document.getElementById('form');
   const err = document.getElementById('form-error');
   const btn = form.querySelector('button[type=submit]');
